@@ -1,0 +1,22 @@
+name: true_time
+description: >
+  Tamper-proof time for Flutter. Syncs with your server once,
+  then uses the device's monotonic uptime clock via FFI to provide
+  accurate UTC time — immune to device clock changes and background drift.
+version: 0.0.1
+homepage:
+
+environment:
+  sdk: ^3.10.0
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.4.0
+  ffi: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

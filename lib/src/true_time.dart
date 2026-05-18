@@ -75,12 +75,11 @@ class TrueTime {
   ///
   /// Safe to use in `build()`, `Stream.periodic`, timers, or anywhere.
   ///
-  /// Throws [StateError] if [initialize] hasn't been called.
+  /// Falls back to the device's current UTC time if TrueTime is not synced
+  /// (e.g., if [initialize] hasn't been called or failed).
   static DateTime now() {
     if (!isSynced) {
-      throw StateError(
-        'TrueTime not initialized. Call TrueTime.initialize() first.',
-      );
+      return DateTime.now().toUtc();
     }
 
     final currentUptime = getUptimeMs();
